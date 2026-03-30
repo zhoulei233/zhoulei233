@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积木造型设计师作品集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 头部信息 */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: white;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #fff;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #667eea;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* 作品集区域 */
+        .portfolio {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .works-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .works-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .work-card {
+            flex: 0 0 300px;
+            margin-right: 30px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .work-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 200px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #ccc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .work-info {
+            padding: 20px;
+        }
+
+        .work-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .work-date {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .work-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 编辑模式样式 */
+        .edit-mode .work-card,
+        .edit-mode .avatar {
+            position: relative;
+        }
+
+        .edit-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .edit-mode .edit-btn {
+            opacity: 1;
+        }
+
+        /* 底部导航 */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        /* 文件上传 */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .file-upload input[type=file] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 5px;
+            text-align: center;
+            color: #666;
+            transition: border-color 0.3s;
+        }
+
+        .file-upload:hover .file-upload-label {
+            border-color: #667eea;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .name {
+                font-size: 24px;
+            }
+            
+            .work-card {
+                flex: 0 0 250px;
+                margin-right: 20px;
+            }
+            
+            .nav-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="avatar" onclick="editProfile()">
+                <span id="avatarText">积木</span>
+            </div>
+            <h1 class="name" id="designerName">周磊</h1>
+            <p class="title" id="designerTitle">资深积木造型设计师</p>
+            <p class="description" id="designerDesc">
+                专注于创意积木造型设计3年，擅长将工艺与美术完美结合，
+                创造出令人惊叹的积木作品。曾获得国际积木设计大赛金奖。
+            </p>
+        </header>
+
+        <section class="portfolio">
+            <h2 class="section-title">我的作品集</h2>
+            <div class="works-container" id="worksContainer">
+                <!-- 作品卡片将通过JavaScript动态生成 -->
+            </div>
+        </section>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="toggleEditMode()" title="编辑模式">✏️</button>
+        <button class="nav-btn" onclick="addNewWork()" title="添加作品">➕</button>
+    </div>
+
+    <!-- 编辑模态框 -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="modalTitle">编辑信息</h3>
+            <form id="editForm">
+                <div class="form-group">
+                    <label class="form-label">姓名</label>
+                    <input type="text" class="form-input" id="inputName">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">职位</label>
+                    <input type="text" class="form-input" id="inputTitle">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">个人简介</label>
+                    <textarea class="form-textarea" id="inputDesc"></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 作品编辑模态框 -->
+    <div class="modal" id="workModal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="workModalTitle">编辑作品</h3>
+            <form id="workForm">
+                <div class="form-group">
+                    <label class="form-label">作品名称</label>
+                    <input type="text" class="form-input" id="workName">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">创作时间</label>
+                    <input type="text" class="form-input" id="workDate" placeholder="如：2024年3月">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">作品描述</label>
+                    <textarea class="form-textarea" id="workDesc"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">作品图片</label>
+                    <div class="file-upload">
+                        <input type="file" id="workImage" accept="image/*" onchange="previewImage(event)">
+                        <label class="file-upload-label" id="uploadLabel">
+                            点击上传图片<br>
+                            <small>支持 JPG、PNG 格式</small>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeWorkModal()">取消</button>
+                    <button type="button" class="btn btn-danger" id="deleteBtn" onclick="deleteWork()" style="display:none;">删除</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 初始化数据
+        let works = [
+            {
+                id: 1,
+                title: "未来城市",
+                date: "2024年1月",
+                description: "使用超过5000块积木构建的未来城市景观，包含悬浮建筑和立体交通系统。",
+                image: null
+            },
+            {
+                id: 2,
+                title: "机械恐龙",
+                date: "2023年11月",
+                description: "可动的机械暴龙模型，关节可活动，配备LED灯光效果。",
+                image: null
+            },
+            {
+                id: 3,
+                title: "太空站",
+                date: "2023年9月",
+                description: "详细的国际空间站模型，包含太阳能电池板和对接舱。",
+                image: null
+            }
+        ];
+
+        let editMode = false;
+        let currentWorkId = null;
+
+        // 加载保存的数据
+        function loadData() {
+            const savedProfile = localStorage.getItem('designerProfile');
+            if (savedProfile) {
+                const profile = JSON.parse(savedProfile);
+                document.getElementById('designerName').textContent = profile.name || '张三';
+                document.getElementById('designerTitle').textContent = profile.title || '资深积木造型设计师';
+                document.getElementById('designerDesc').textContent = profile.description || '专注于创意积木造型设计...';
+            }
+
+            const savedWorks = localStorage.getItem('works');
+            if (savedWorks) {
+                works = JSON.parse(savedWorks);
+            }
+
+            renderWorks();
+        }
+
+        // 渲染作品列表
+        function renderWorks() {
+            const container = document.getElementById('worksContainer');
+            container.innerHTML = '';
+
+            works.forEach(work => {
+                const card = document.createElement('div');
+                card.className = 'work-card';
+                card.onclick = () => editMode && editWork(work.id);
+
+                const imageContent = work.image 
+                    ? `<img src="${work.image}" alt="${work.title}">`
+                    : `<span>🧱</span>`;
+
+                card.innerHTML = `
+                    ${editMode ? '<button class="edit-btn" onclick="event.stopPropagation(); editWork(' + work.id + ')">编辑</button>' : ''}
+                    <div class="work-image">
+                        ${imageContent}
+                    </div>
+                    <div class="work-info">
+                        <h3 class="work-title">${work.title}</h3>
+                        <p class="work-date">${work.date}</p>
+                        <p class="work-description">${work.description}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 切换编辑模式
+        function toggleEditMode() {
+            editMode = !editMode;
+            document.body.classList.toggle('edit-mode');
+            renderWorks();
+        }
+
+        // 编辑个人资料
+        function editProfile() {
+            if (!editMode) return;
+
+            document.getElementById('modalTitle').textContent = '编辑个人资料';
+            document.getElementById('inputName').value = document.getElementById('designerName').textContent;
+            document.getElementById('inputTitle').value = document.getElementById('designerTitle').textContent;
+            document.getElementById('inputDesc').value = document.getElementById('designerDesc').textContent;
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        // 添加新作品
+        function addNewWork() {
+            if (!editMode) return;
+
+            currentWorkId = Date.now();
+            document.getElementById('workModalTitle').textContent = '添加新作品';
+            document.getElementById('workName').value = '';
+            document.getElementById('workDate').value = '';
+            document.getElementById('workDesc').value = '';
+            document.getElementById('uploadLabel').innerHTML = '点击上传图片<br><small>支持 JPG、PNG 格式</small>';
+            document.getElementById('deleteBtn').style.display = 'none';
+            document.getElementById('workModal').style.display = 'flex';
+        }
+
+        // 编辑作品
+        function editWork(id) {
+            const work = works.find(w => w.id === id);
+            if (!work) return;
+
+            currentWorkId = id;
+            document.getElementById('workModalTitle').textContent = '编辑作品';
+            document.getElementById('workName').value = work.title;
+            document.getElementById('workDate').value = work.date;
+            document.getElementById('workDesc').value = work.description;
+            document.getElementById('deleteBtn').style.display = 'inline-block';
+            document.getElementById('workModal').style.display = 'flex';
+        }
+
+        // 删除作品
+        function deleteWork() {
+            if (confirm('确定要删除这个作品吗？')) {
+                works = works.filter(w => w.id !== currentWorkId);
+                saveWorks();
+                closeWorkModal();
+                renderWorks();
+            }
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        function closeWorkModal() {
+            document.getElementById('workModal').style.display = 'none';
+        }
+
+        // 保存个人资料
+        document.getElementById('editForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const profile = {
+                name: document.getElementById('inputName').value,
+                title: document.getElementById('inputTitle').value,
+                description: document.getElementById('inputDesc').value
+            };
+
+            localStorage.setItem('designerProfile', JSON.stringify(profile));
+            
+            document.getElementById('designerName').textContent = profile.name;
+            document.getElementById('designerTitle').textContent = profile.title;
+            document.getElementById('designerDesc').textContent = profile.description;
+            
+            closeModal();
+        };
+
+        // 保存作品
+        document.getElementById('workForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const workData = {
+                id: currentWorkId,
+                title: document.getElementById('workName').value,
+                date: document.getElementById('workDate').value,
+                description: document.getElementById('workDesc').value,
+                image: document.getElementById('workImage').dataset.image || null
+            };
+
+            const existingIndex = works.findIndex(w => w.id === currentWorkId);
+            if (existingIndex >= 0) {
+                works[existingIndex] = { ...works[existingIndex], ...workData };
+            } else {
+                works.push(workData);
+            }
+
+            saveWorks();
+            closeWorkModal();
+            renderWorks();
+        };
+
+        // 保存作品到本地存储
+        function saveWorks() {
+            localStorage.setItem('works', JSON.stringify(works));
+        }
+
+        // 图片预览
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('uploadLabel').innerHTML = `<img src="${e.target.result}" style="max-width: 100%; max-height: 200px;">`;
+                    document.getElementById('workImage').dataset.image = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        };
+
+        // 页面加载时初始化
+        loadData();
+    </script>
+</body>
+</html>
